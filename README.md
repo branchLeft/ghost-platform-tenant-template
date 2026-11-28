@@ -1,3 +1,5 @@
+> Retired on 2026-11-28: new tenants are not created from this template. A tenant is a record in the portal database, applied by the provisioning controller. This repository is kept until the platform's first tenant has moved, and is then archived.
+
 # ghost-platform-tenant-template
 
 GitHub template repo for a tenant's infrastructure stack on the branchLeft Ghost
