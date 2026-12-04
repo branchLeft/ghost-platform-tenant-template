@@ -226,7 +226,7 @@ jobs:
       # commit. It reads this workflow file only, holds no credential, and runs
       # on every pull request, so a broken gate fails before it can merge.
       - name: Check the no-op deploy gate's wiring
-        uses: branchLeft/github-workflows/.github/actions/check-apply-gate@b1092eafc16f34551fd2fd99328966beceb565e0 # v1.2.5
+        uses: branchLeft/github-workflows/.github/actions/check-apply-gate@c6eb228a21574bbb754642a4aff70d1817f3e078 # v1.3.3
         with:
           workflow: .github/workflows/infra-ci.yml
           pairs: plan:deploy
@@ -261,7 +261,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify the attestation of every locked @branchleft package
-        uses: branchLeft/github-workflows/.github/actions/verify-package-attestations@b1092eafc16f34551fd2fd99328966beceb565e0 # v1.2.5
+        uses: branchLeft/github-workflows/.github/actions/verify-package-attestations@c6eb228a21574bbb754642a4aff70d1817f3e078 # v1.3.3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -360,7 +360,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Pulumi CLI
-        uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7 # v7.1.0
+        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
 
       # The next four steps are the deploy job's own, word for word, and a test
       # holds them to it (scripts/test_plan_job.py): a plan made with a
@@ -500,7 +500,7 @@ jobs:
       - name: Decide whether the plan changes anything
         id: plan
         if: always()
-        uses: branchLeft/github-workflows/.github/actions/plan-has-changes@b1092eafc16f34551fd2fd99328966beceb565e0 # v1.2.5
+        uses: branchLeft/github-workflows/.github/actions/plan-has-changes@c6eb228a21574bbb754642a4aff70d1817f3e078 # v1.3.3
         with:
           preview-json: preview.json
           plan-file: preview-plan.json
@@ -653,7 +653,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Pulumi CLI
-        uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7 # v7.1.0
+        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
 
       # Pulumi's passphrase provider reads PULUMI_CONFIG_PASSPHRASE from the
       # environment via a plain lookup, which does not distinguish "unset" from
